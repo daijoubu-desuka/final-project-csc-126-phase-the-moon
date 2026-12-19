@@ -17,6 +17,7 @@ option  : 1 (continue midterm project, with new documented improvements)
 school  : Caraga State University - College of Computing and Information Sciences
 author  : Anthony Adlawon
 course and section: CSC 126 FNHX1
+link for zip file: https://drive.google.com/file/d/1QMm7rL_ykMRUfqQI7-wFkNK0QY81lM-b/view?usp=sharing
 ```
 
 ---

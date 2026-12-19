@@ -1,3 +1,55 @@
+# Phase Your Moon: YOLOv8 Training, Evaluation, and Prediction
+
+**Author:** Anthony Adlawon  
+**Course:** CSC 126 Graphics and Visual Computing - Final Project
+
+This standalone Python example shows how to train a YOLOv8 model, evaluate it on a
+dataset split, and run predictions on images, folders, or videos.
+
+## Before you run it
+
+1. Prepare the resolved dataset configuration:
+
+   ```powershell
+   .\venv\Scripts\python.exe pym.py prepare
+   ```
+
+2. Save the Python code below as `moon_yolov8.py` in the project root.
+3. Ensure your virtual environment has the dependencies from `requirements.txt`.
+
+## Commands
+
+Train for 30 epochs:
+
+```powershell
+.\venv\Scripts\python.exe moon_yolov8.py train --model yolov8n.pt --epochs 30
+```
+
+Evaluate the test split:
+
+```powershell
+.\venv\Scripts\python.exe moon_yolov8.py val --weights models\best.pt --split test
+```
+
+Predict on your own test photos:
+
+```powershell
+.\venv\Scripts\python.exe moon_yolov8.py predict --weights models\best.pt --source my_test_photos
+```
+
+Predict on a video:
+
+```powershell
+.\venv\Scripts\python.exe moon_yolov8.py predict --weights models\best.pt --source my_test_photos\moon_clip.mp4
+```
+
+> **Weights note:** training saves `best.pt` inside the run's `weights` folder under
+> `runs\phase_your_moon`. Copy that file to `models\best.pt` before using the validation
+> and prediction commands above, or pass its actual path with `--weights`.
+
+## Python script
+
+```python
 """Phase Your Moon - YOLOv8 training, evaluation and inference.
 Author: Anthony Adlawon | CSC 126 Final Project
 
@@ -73,3 +125,4 @@ if __name__ == "__main__":
         validate(a.weights, a.split)
     else:
         predict(a.weights, a.source, a.conf)
+```
